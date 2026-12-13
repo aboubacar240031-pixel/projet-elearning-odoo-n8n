@@ -35,6 +35,7 @@
                         <field name="deadline"/>
                         <field name="grade"/>
                         <field name="description"/>
+                        <field name="n8n_result"/>
                     </group>
                 </sheet>
             </form>

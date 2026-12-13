@@ -1,5 +1,7 @@
+import requests
+
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class StudentProject(models.Model):
@@ -12,6 +14,7 @@ class StudentProject(models.Model):
     deadline = fields.Date("Date limite")
     description = fields.Text("Description")
     grade = fields.Float("Note /20")
+    n8n_result = fields.Char("Résultat n8n", readonly=True, copy=False)
     state = fields.Selection(
         [("draft", "Brouillon"), ("submitted", "Soumis"), ("validated", "Validé")],
         string="État",
@@ -28,4 +31,20 @@ class StudentProject(models.Model):
         self.write({"state": "submitted"})
 
     def action_validate(self):
-        self.write({"state": "validated"})
+        url = "http://n8n:5678/webhook/projet-valide"
+        for project in self:
+            payload = {
+                "id": project.id,
+                "titre": project.name,
+                "etudiant": project.student_id.name,
+                "email": project.student_id.email or "",
+                "cours": project.course_id.name,
+                "note": project.grade,
+            }
+            try:
+                response = requests.post(url, json=payload, timeout=10)
+                response.raise_for_status()
+                result = response.json().get("resultat")
+            except (requests.RequestException, ValueError) as error:
+                raise UserError("n8n ne répond pas correctement : %s" % error)
+            project.write({"state": "validated", "n8n_result": result})
