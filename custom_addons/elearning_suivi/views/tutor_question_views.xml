@@ -1,0 +1,63 @@
+<odoo>
+    <record id="view_tutor_question_list" model="ir.ui.view">
+        <field name="name">elearning.tutor_question.list</field>
+        <field name="model">elearning.tutor_question</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="course_id"/>
+                <field name="student_id"/>
+                <field name="question"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tutor_question_form" model="ir.ui.view">
+        <field name="name">elearning.tutor_question.form</field>
+        <field name="model">elearning.tutor_question</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_answer" type="object" string="Répondre"
+                            class="btn-primary" invisible="state != 'escalated'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="course_id"/>
+                        <field name="student_id"/>
+                        <field name="date"/>
+                        <field name="question"/>
+                        <field name="answer"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tutor_question_search" model="ir.ui.view">
+        <field name="name">elearning.tutor_question.search</field>
+        <field name="model">elearning.tutor_question</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="question"/>
+                <field name="course_id"/>
+                <field name="student_id"/>
+                <filter name="to_do" string="À traiter"
+                        domain="[('state', '=', 'escalated')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tutor_question" model="ir.actions.act_window">
+        <field name="name">Questions du tuteur</field>
+        <field name="res_model">elearning.tutor_question</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_do': 1}</field>
+    </record>
+
+    <menuitem id="menu_tutor_question" name="Questions du tuteur"
+              action="action_tutor_question" groups="group_teacher"/>
+</odoo>
