@@ -58,6 +58,25 @@
         <field name="context">{'search_default_to_do': 1}</field>
     </record>
 
-    <menuitem id="menu_tutor_question" name="Questions du tuteur"
-              action="action_tutor_question" groups="group_teacher"/>
+    <menuitem id="menu_tutor_question" name="Questions du tuteur" parent="menu_root"
+              action="action_tutor_question" groups="group_teacher,group_admin"/>
+    <template id="course_tutor" inherit_id="website_slides.course_main">
+        <xpath expr="//div[hasclass('o_wslides_course_main')]" position="inside">
+            <div t-if="channel.is_member and not request.env.user._is_public()" class="container mb-5">
+                <div class="o_tutor card p-3" t-att-data-course-id="channel.id">
+                    <h4>Tuteur IA</h4>
+                    <p class="text-muted">Pose une question sur ce cours. Exemple : « Peux-tu résumer ce cours ? »</p>
+                    <div class="o_tutor_log overflow-auto mb-2" style="max-height: 300px;"/>
+                    <textarea class="form-control mb-2" rows="2" maxlength="500" placeholder="Ta question…"/>
+                    <button type="button" class="btn btn-primary align-self-start">Envoyer</button>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <record id="asset_tutor_widget" model="ir.asset">
+        <field name="name">Widget du tuteur IA</field>
+        <field name="bundle">web.assets_frontend</field>
+        <field name="path">elearning_suivi/static/src/tutor_widget.js</field>
+    </record>
 </odoo>

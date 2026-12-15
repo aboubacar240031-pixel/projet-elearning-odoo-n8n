@@ -27,6 +27,15 @@
         <field name="name">Enseignant : toutes les questions</field>
         <field name="model_id" ref="model_elearning_tutor_question"/>
         <field name="domain_force">[(1, '=', 1)]</field>
-        <field name="groups" eval="[(4, ref('group_teacher'))]"/>
+        <field name="groups" eval="[(4, ref('group_teacher')), (4, ref('group_admin'))]"/>
+    </record>
+    <record id="access_tutor_question_admin" model="ir.model.access">
+        <field name="name">tutor_question administrateur</field>
+        <field name="model_id" ref="model_elearning_tutor_question"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
     </record>
 </odoo>

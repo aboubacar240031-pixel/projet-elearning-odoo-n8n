@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_student" model="res.groups">
+        <field name="name">E-Learning / Etudiant</field>
+    </record>
+    <record id="group_teacher" model="res.groups">
+        <field name="name">E-Learning / Enseignant</field>
+    </record>
+    <record id="group_admin" model="res.groups">
+        <field name="name">E-Learning / Administrateur</field>
+    </record>
+</odoo>

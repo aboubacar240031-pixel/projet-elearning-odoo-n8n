@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_student_1" model="res.partner">
+            <field name="name">Etudiant Demo 1</field>
+            <field name="email">demo_student_1@example.com</field>
+        </record>
+        <record id="demo_student_2" model="res.partner">
+            <field name="name">Etudiant Demo 2</field>
+            <field name="email">demo_student_2@example.com</field>
+        </record>
+        <record id="demo_student_3" model="res.partner">
+            <field name="name">Etudiant Demo 3</field>
+            <field name="email">demo_student_3@example.com</field>
+        </record>
+        <record id="demo_student_4" model="res.partner">
+            <field name="name">Etudiant Demo 4</field>
+            <field name="email">demo_student_4@example.com</field>
+        </record>
+        <record id="demo_teacher" model="res.partner">
+            <field name="name">Enseignant Demo</field>
+            <field name="email">demo_teacher@example.com</field>
+        </record>
+    </data>
+</odoo>
