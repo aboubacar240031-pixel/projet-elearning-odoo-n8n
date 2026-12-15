@@ -1,3 +1,4 @@
+/** @odoo-module **/
 import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { Interaction } from "@web/public/interaction";
@@ -9,8 +10,14 @@ export class TutorWidget extends Interaction {
         this.courseId = parseInt(this.el.dataset.courseId);
         this.log = this.el.querySelector(".o_tutor_log");
         this.input = this.el.querySelector("textarea");
-        this.button = this.el.querySelector("button");
+        this.button = this.el.querySelector(".o_tutor_send");
         this.addListener(this.button, "click", () => this.send());
+        for (const example of this.el.querySelectorAll(".o_tutor_example")) {
+            this.addListener(example, "click", () => {
+                this.input.value = example.textContent.trim();
+                this.input.focus();
+            });
+        }
         this.loadHistory();
     }
 
@@ -25,10 +32,14 @@ export class TutorWidget extends Interaction {
     }
 
     async loadHistory() {
-        const items = await rpc("/elearning/tutor/history", { course_id: this.courseId });
-        for (const item of items) {
-            this.addMessage("Moi", item.question);
-            this.addMessage("Tuteur", item.answer || "En attente de l'enseignant.");
+        try {
+            const items = await rpc("/elearning/tutor/history", { course_id: this.courseId });
+            for (const item of items) {
+                this.addMessage("Moi", item.question);
+                this.addMessage("Tuteur", item.answer || "En attente de l'enseignant.");
+            }
+        } catch {
+            // l'historique est un confort : le chat reste utilisable sans lui
         }
     }
 

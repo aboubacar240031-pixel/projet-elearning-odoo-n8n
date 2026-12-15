@@ -8,7 +8,11 @@ class TutorController(http.Controller):
 
     def _member_channel(self, course_id):
         """Le cours, seulement si l'utilisateur connecté y est inscrit."""
-        channel = request.env["slide.channel"].browse(int(course_id)).exists()
+        try:
+            course_id = int(course_id)
+        except (TypeError, ValueError):
+            return None
+        channel = request.env["slide.channel"].browse(course_id).exists()
         if channel and channel.sudo().is_member:
             return channel.sudo()
         return None
