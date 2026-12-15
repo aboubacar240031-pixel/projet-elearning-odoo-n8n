@@ -32,3 +32,8 @@ class ElearningCertificate(models.Model):
         'UNIQUE(number)',
         "Ce numéro d'attestation existe déjà.",
     )
+
+    send_state = fields.Selection(
+        [('pending', 'En attente'), ('sent', 'Envoyée'), ('error', 'Erreur')],
+        string="Statut d'envoi", default='pending', required=True)
+    error_message = fields.Text(string="Message d'erreur")
