@@ -13,3 +13,13 @@ class ElearningCertificate(models.Model):
         'slide.channel', string='Cours', required=True, index=True)
     issue_date = fields.Date(
         string="Date d'émission", default=fields.Date.context_today)
+    number = fields.Char(
+        string='Numéro', readonly=True, copy=False, index=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('number'):
+                vals['number'] = self.env['ir.sequence'].next_by_code(
+                    'elearning.certificate')
+        return super().create(vals_list)
