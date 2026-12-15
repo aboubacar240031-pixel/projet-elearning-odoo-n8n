@@ -37,3 +37,6 @@ class ElearningCertificate(models.Model):
         [('pending', 'En attente'), ('sent', 'Envoyée'), ('error', 'Erreur')],
         string="Statut d'envoi", default='pending', required=True)
     error_message = fields.Text(string="Message d'erreur")
+
+    pdf = fields.Binary(string='PDF', attachment=True)
+    pdf_filename = fields.Char(string='Nom du fichier PDF')
