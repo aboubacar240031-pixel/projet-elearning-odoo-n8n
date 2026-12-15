@@ -18,4 +18,32 @@
         <field name="perm_create" eval="True"/>
         <field name="perm_unlink" eval="True"/>
     </record>
+    <record id="access_certificate_student" model="ir.model.access">
+        <field name="name">elearning.certificate etudiant (lecture)</field>
+        <field name="model_id" ref="model_elearning_certificate"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_certificate_teacher" model="ir.rule">
+        <field name="name">Attestation : l'enseignant voit tout</field>
+        <field name="model_id" ref="model_elearning_certificate"/>
+        <field name="groups" eval="[(4, ref('group_teacher'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_certificate_admin" model="ir.rule">
+        <field name="name">Attestation : l'administrateur voit tout</field>
+        <field name="model_id" ref="model_elearning_certificate"/>
+        <field name="groups" eval="[(4, ref('group_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_certificate_student" model="ir.rule">
+        <field name="name">Attestation : l'étudiant voit les siennes (RM9)</field>
+        <field name="model_id" ref="model_elearning_certificate"/>
+        <field name="groups" eval="[(4, ref('group_student'))]"/>
+        <field name="domain_force">[('student_id', '=', user.partner_id.id)]</field>
+    </record>
 </odoo>
