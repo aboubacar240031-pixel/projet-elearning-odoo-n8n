@@ -23,3 +23,12 @@ class ElearningCertificate(models.Model):
                 vals['number'] = self.env['ir.sequence'].next_by_code(
                     'elearning.certificate')
         return super().create(vals_list)
+
+    _unique_student_course = models.Constraint(
+        'UNIQUE(student_id, course_id)',
+        'Une attestation existe déjà pour cet étudiant et ce cours.',
+    )
+    _unique_number = models.Constraint(
+        'UNIQUE(number)',
+        "Ce numéro d'attestation existe déjà.",
+    )
