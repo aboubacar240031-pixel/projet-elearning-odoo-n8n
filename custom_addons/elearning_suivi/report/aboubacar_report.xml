@@ -17,6 +17,10 @@
                 <div class="page">
                     <h1>ATTESTATION DE RÉUSSITE</h1>
                     <p>Numéro : <span t-field="o.number"/></p>
+                    <p>Nous certifions que</p>
+                    <h2><span t-field="o.student_id.name"/></h2>
+                    <p>a suivi avec succès le cours</p>
+                    <h3><span t-field="o.course_id.name"/></h3>
                 </div>
             </t>
         </t>
