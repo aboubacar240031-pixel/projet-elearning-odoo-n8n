@@ -1,0 +1,63 @@
+{
+  "name": "WF2 Attestation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "attestation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bc7090e5-f9aa-4369-bc92-f0b28f7e68fd",
+      "name": "Webhook",
+      "webhookId": "9b85a696-0d2f-47ae-8274-f720a378d36a"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"sent\", \"message\": \"Webhook reçu pour la synthèse \" + $('Webhook').item.json.body.summary_id } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d96e9e0d-c15c-4a4b-8b67-f04082215ae6",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "518b692e-c1ee-4498-b6c9-a5940af187ff",
+  "meta": {
+    "instanceId": "b865486f0ee3cde0b6a0f5428bb582fd1462d1e8091e947c6b3e05af32d04e40"
+  },
+  "nodeGroups": [],
+  "id": "9V8f09j9f6bLUgYr",
+  "tags": []
+}
