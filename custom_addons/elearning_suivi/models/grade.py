@@ -22,13 +22,10 @@ class ElearningGradeLine(models.Model):
     score = fields.Float(string="Note", required=True, default=0.0)
     comment = fields.Text(string="Commentaire")
 
-    _sql_constraints = [
-        (
-            "unique_submission_criterion",
-            "unique(submission_id, criterion_id)",
-            "Chaque critère ne peut être noté qu'une seule fois par rendu.",
-        )
-    ]
+    _unique_submission_criterion = models.Constraint(
+        "UNIQUE(submission_id, criterion_id)",
+        "Chaque critère ne peut être noté qu'une seule fois par rendu.",
+    )
 
     @api.constrains("score", "criterion_id")
     def _check_score_bounds(self):

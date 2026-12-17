@@ -54,13 +54,10 @@ class ElearningSubmission(models.Model):
         string="Notes par critère",
     )
 
-    _sql_constraints = [
-        (
-            "unique_student_project_submission",
-            "unique(project_id, student_id)",
-            "Un étudiant ne peut déposer qu'un seul rendu par projet.",
-        )
-    ]
+    _unique_student_project_submission = models.Constraint(
+        "UNIQUE(project_id, student_id)",
+        "Un étudiant ne peut déposer qu'un seul rendu par projet.",
+    )
 
     @api.depends("grade_line_ids.score", "grade_line_ids.criterion_id.weight", "grade_line_ids.criterion_id.max_score")
     def _compute_final_score(self):
