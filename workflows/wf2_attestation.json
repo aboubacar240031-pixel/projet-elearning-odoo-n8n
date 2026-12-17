@@ -3,6 +3,21 @@
   "nodes": [
     {
       "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"sent\", \"message\": \"Données lues pour \" + $json.name + \" (\" + $json.email + \")\" } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "d96e9e0d-c15c-4a4b-8b67-f04082215ae6",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
         "httpMethod": "POST",
         "path": "attestation",
         "responseMode": "responseNode",
@@ -20,23 +35,129 @@
     },
     {
       "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"sent\", \"message\": \"Webhook reçu pour la synthèse \" + $('Webhook').item.json.body.summary_id } }}",
-        "options": {}
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2fa2b6cb-0e1f-4845-871a-f45b6a90f151",
+              "name": "summary_id",
+              "value": "={{ $json.body.summary_id }}",
+              "type": "number"
+            },
+            {
+              "id": "96d5120a-f4af-4149-bc7d-d2b6b7623829",
+              "name": "student_id",
+              "value": "={{ 6 }}",
+              "type": "number"
+            },
+            {
+              "id": "da71992f-1e63-4a09-80a5-1437e264caa9",
+              "name": "course_name",
+              "value": "=Cours test",
+              "type": "string"
+            },
+            {
+              "id": "ff24b25c-abbb-4003-94a0-d434dbfd73e2",
+              "name": "average_score",
+              "value": "15",
+              "type": "number"
+            },
+            {
+              "id": "fc46e3df-2473-434c-af83-e9ad363ee961",
+              "name": "attendance_rate",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "439be934-6ecd-42f5-a972-ac8b5941cd30",
+              "name": "is_eligible",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "d93ba4e2-c2d2-46b8-a02a-6e57b5de38e9",
+              "name": "min_score",
+              "value": "10",
+              "type": "number"
+            },
+            {
+              "id": "c27e377f-6b25-4e50-adb1-1be4b85c0a13",
+              "name": "min_attendance_rate",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "410b87a1-d20a-4578-a321-297044e87ab5",
+              "name": "course_id",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": false
+        }
       },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
       "position": [
         224,
         0
       ],
-      "id": "d96e9e0d-c15c-4a4b-8b67-f04082215ae6",
-      "name": "Respond to Webhook"
+      "id": "0fd25871-541c-4817-a5d8-ca79e67861fd",
+      "name": "Donnees"
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "operation": "get",
+        "contactId": {
+          "__rl": true,
+          "value": "={{ $json.student_id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "71f5896b-4611-42da-95ba-6e05318130b5",
+      "name": "Etudiant",
+      "credentials": {
+        "odooApi": {
+          "id": "vj1Ep8VpIaHnd25G",
+          "name": "Odoo account"
+        }
+      }
     }
   ],
   "pinData": {},
   "connections": {
     "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Donnees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Donnees": {
+      "main": [
+        [
+          {
+            "node": "Etudiant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Etudiant": {
       "main": [
         [
           {
@@ -53,8 +174,9 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "518b692e-c1ee-4498-b6c9-a5940af187ff",
+  "versionId": "3f5a6e72-a597-47aa-88f5-f0d6dd1a8f90",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "instanceId": "b865486f0ee3cde0b6a0f5428bb582fd1462d1e8091e947c6b3e05af32d04e40"
   },
   "nodeGroups": [],
