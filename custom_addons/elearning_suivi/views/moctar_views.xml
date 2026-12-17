@@ -1,3 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- ===== Seuils par cours ===== -->
+    <record id="view_course_rule_list" model="ir.ui.view">
+        <field name="name">elearning.course_rule.list</field>
+        <field name="model">elearning.course_rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="course_id"/>
+                <field name="min_score"/>
+                <field name="min_attendance_rate"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_course_rule_form" model="ir.ui.view">
+        <field name="name">elearning.course_rule.form</field>
+        <field name="model">elearning.course_rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_summaries" type="object"
+                            string="Générer les synthèses du cours" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="course_id"/>
+                        <field name="min_score"/>
+                        <field name="min_attendance_rate"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_course_rule" model="ir.actions.act_window">
+        <field name="name">Seuils par cours</field>
+        <field name="res_model">elearning.course_rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===== Présences ===== -->
+    <record id="view_attendance_list" model="ir.ui.view">
+        <field name="name">elearning.attendance.list</field>
+        <field name="model">elearning.attendance</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"
+                  decoration-danger="state == 'absent'"
+                  decoration-muted="state == 'excused'">
+                <field name="course_id"/>
+                <field name="session_date"/>
+                <field name="student_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_attendance_search" model="ir.ui.view">
+        <field name="name">elearning.attendance.search</field>
+        <field name="model">elearning.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="course_id"/>
+                <filter name="absent" string="Absents" domain="[('state', '=', 'absent')]"/>
+                <group>
+                    <filter name="group_course" string="Cours" context="{'group_by': 'course_id'}"/>
+                    <filter name="group_student" string="Étudiant" context="{'group_by': 'student_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_attendance_pivot" model="ir.ui.view">
+        <field name="name">elearning.attendance.pivot</field>
+        <field name="model">elearning.attendance</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="course_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_attendance" model="ir.actions.act_window">
+        <field name="name">Présences</field>
+        <field name="res_model">elearning.attendance</field>
+        <field name="view_mode">list,pivot,form</field>
+    </record>
+
+    <!-- ===== Synthèse étudiant ===== -->
+    <record id="view_progress_summary_list" model="ir.ui.view">
+        <field name="name">elearning.progress_summary.list</field>
+        <field name="model">elearning.progress_summary</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="not is_eligible" decoration-success="is_eligible">
+                <field name="student_id"/>
+                <field name="course_id"/>
+                <field name="average_score"/>
+                <field name="attendance_rate"/>
+                <field name="is_eligible"/>
+                <field name="eligibility_message"/>
+            </list>
+        </field>
+    </record>
+    <!-- Identifiant imposé par la spec (MC-5) : ne jamais le renommer -->
+    <record id="view_progress_summary_form" model="ir.ui.view">
+        <field name="name">elearning.progress_summary.form</field>
+        <field name="model">elearning.progress_summary</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id" readonly="id"/>
+                            <field name="course_id" readonly="id"/>
+                        </group>
+                        <group>
+                            <field name="average_score"/>
+                            <field name="attendance_rate"/>
+                            <field name="min_score"/>
+                            <field name="min_attendance_rate"/>
+                            <field name="is_eligible"/>
+                            <field name="eligibility_message"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_progress_summary_search" model="ir.ui.view">
+        <field name="name">elearning.progress_summary.search</field>
+        <field name="model">elearning.progress_summary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="course_id"/>
+                <group>
+                    <filter name="group_course" string="Cours" context="{'group_by': 'course_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_progress_summary" model="ir.actions.act_window">
+        <field name="name">Synthèses étudiants</field>
+        <field name="res_model">elearning.progress_summary</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ===== Menus ===== -->
+    <menuitem id="menu_suivi" name="Assiduité et suivi" parent="menu_root" sequence="30"
+              groups="group_teacher,group_admin,base.group_system"/>
+    <menuitem id="menu_course_rule" name="Seuils par cours" parent="menu_suivi"
+              action="action_course_rule" sequence="10"/>
+    <menuitem id="menu_attendance" name="Présences" parent="menu_suivi"
+              action="action_attendance" sequence="20"/>
+    <menuitem id="menu_progress_summary" name="Synthèses étudiants" parent="menu_suivi"
+              action="action_progress_summary" sequence="30"/>
 </odoo>
