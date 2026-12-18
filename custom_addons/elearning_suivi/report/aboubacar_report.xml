@@ -1,3 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="paperformat_certificate" model="report.paperformat">
+        <field name="name">Attestation A4 paysage</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_certificate" model="ir.actions.report">
+        <field name="name">Attestation</field>
+        <field name="model">elearning.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">elearning_suivi.report_certificate_document</field>
+        <field name="report_file">elearning_suivi.report_certificate_document</field>
+        <field name="print_report_name">'Attestation-%s' % (object.number or 'brouillon')</field>
+        <field name="binding_model_id" ref="model_elearning_certificate"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_certificate"/>
+    </record>
+
+    <template id="report_certificate_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id">
+                    <div style="border: 8px solid #1F3A5F; padding: 6px; height: 172mm; font-family: Georgia, 'Times New Roman', serif; color: #1F2937;">
+                        <div style="border: 2px solid #B8963E; height: 163mm; padding: 20mm 18mm; text-align: center;">
+
+                            <p style="margin: 0; font-size: 15px; letter-spacing: 5px; color: #1F3A5F; font-weight: bold;">ISG SOUSSE</p>
+                            <p style="margin: 2px 0 0 0; font-size: 11px; letter-spacing: 2px; color: #6B7280;">PLATEFORME E-LEARNING</p>
+
+                            <h1 style="margin: 14px 0 4px 0; font-size: 40px; letter-spacing: 3px; color: #1F3A5F; font-weight: normal;">ATTESTATION DE RÉUSSITE</h1>
+                            <div style="width: 140px; margin: 0 auto; border-top: 2px solid #B8963E;"></div>
+                            <p style="margin: 8px 0 0 0; font-size: 12px; color: #6B7280;">
+                                N° <strong><span t-field="o.number"/></strong>
+                            </p>
+
+                            <p style="margin: 22px 0 6px 0; font-size: 16px; font-style: italic; color: #4B5563;">Nous certifions que</p>
+                            <div style="display: inline-block; border-bottom: 1px solid #B8963E; padding: 0 34px 4px 34px;">
+                                <span style="font-size: 34px; color: #111827;" t-field="o.student_id.name"/>
+                            </div>
+                            <p style="margin: 14px 0 6px 0; font-size: 16px; font-style: italic; color: #4B5563;">a suivi avec succès le cours</p>
+                            <p style="margin: 0; font-size: 26px; font-weight: bold; color: #1F3A5F;">
+                                <span t-field="o.course_id.name"/>
+                            </p>
+                            <p style="margin: 14px 0 0 0; font-size: 11px; font-style: italic; color: #6B7280;">
+                                Cette attestation est délivrée pour servir et valoir ce que de droit.
+                            </p>
+
+                            <table style="width: 100%; margin-top: 38px; border: none; border-collapse: collapse;">
+                                <tr>
+                                    <td style="border: none !important; width: 33%; text-align: left; vertical-align: bottom; font-size: 13px;">
+                                        Fait à Sousse, le<br/>
+                                        <strong><span t-field="o.issue_date" t-options="{'widget': 'date', 'format': 'd MMMM yyyy'}"/></strong>
+                                    </td>
+                                    <td style="border: none !important; width: 34%; text-align: center; vertical-align: bottom;">
+                                        <div style="width: 84px; height: 84px; margin: 0 auto; padding-top: 26px; border: 3px double #B8963E; border-radius: 50%; color: #B8963E; font-size: 12px; font-weight: bold; line-height: 16px; text-align: center;">
+                                            CERTIFIÉ<br/><span style="font-size: 8px;">ISG SOUSSE</span>
+                                        </div>
+                                    </td>
+                                    <td style="border: none !important; width: 33%; text-align: right; vertical-align: bottom; font-size: 13px;">
+                                        Le responsable pédagogique
+                                        <div style="margin: 30px 0 0 auto; width: 170px; border-top: 1px solid #1F2937;"></div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
 </odoo>
