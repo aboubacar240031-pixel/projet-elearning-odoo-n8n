@@ -1,3 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Accès Étudiant (group_student) : lecture projets & critères, lecture/création/modification rendus, lecture notes -->
+    <record id="access_elearning_project_student" model="ir.model.access">
+        <field name="name">elearning.project.student</field>
+        <field name="model_id" ref="model_elearning_project"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_elearning_grade_criterion_student" model="ir.model.access">
+        <field name="name">elearning.grade.criterion.student</field>
+        <field name="model_id" ref="model_elearning_grade_criterion"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_elearning_submission_student" model="ir.model.access">
+        <field name="name">elearning.submission.student</field>
+        <field name="model_id" ref="model_elearning_submission"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_elearning_grade_line_student" model="ir.model.access">
+        <field name="name">elearning.grade.line.student</field>
+        <field name="model_id" ref="model_elearning_grade_line"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!-- Accès Enseignant (group_teacher) : gestion projets, critères, notation et validation des rendus -->
+    <record id="access_elearning_project_teacher" model="ir.model.access">
+        <field name="name">elearning.project.teacher</field>
+        <field name="model_id" ref="model_elearning_project"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_elearning_grade_criterion_teacher" model="ir.model.access">
+        <field name="name">elearning.grade.criterion.teacher</field>
+        <field name="model_id" ref="model_elearning_grade_criterion"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <record id="access_elearning_submission_teacher" model="ir.model.access">
+        <field name="name">elearning.submission.teacher</field>
+        <field name="model_id" ref="model_elearning_submission"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_elearning_grade_line_teacher" model="ir.model.access">
+        <field name="name">elearning.grade.line.teacher</field>
+        <field name="model_id" ref="model_elearning_grade_line"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- Accès Administrateur (group_admin) : contrôle complet sur les 4 modèles -->
+    <record id="access_elearning_project_admin" model="ir.model.access">
+        <field name="name">elearning.project.admin</field>
+        <field name="model_id" ref="model_elearning_project"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <record id="access_elearning_grade_criterion_admin" model="ir.model.access">
+        <field name="name">elearning.grade.criterion.admin</field>
+        <field name="model_id" ref="model_elearning_grade_criterion"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <record id="access_elearning_submission_admin" model="ir.model.access">
+        <field name="name">elearning.submission.admin</field>
+        <field name="model_id" ref="model_elearning_submission"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <record id="access_elearning_grade_line_admin" model="ir.model.access">
+        <field name="name">elearning.grade.line.admin</field>
+        <field name="model_id" ref="model_elearning_grade_line"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
 </odoo>
