@@ -42,3 +42,18 @@ class ElearningCertificate(models.Model):
 
     pdf = fields.Binary(string='PDF', attachment=True)
     pdf_filename = fields.Char(string='Nom du fichier PDF')
+
+    def _generate_pdf(self):
+        """Génère le PDF de l'attestation et le range dans le champ pdf."""
+        report = self.env['ir.actions.report']
+        for rec in self:
+            content, _fmt = report._render_qweb_pdf(
+                'elearning_suivi.action_report_certificate', rec.ids)
+            rec.write({
+                'pdf': base64.b64encode(content),
+                'pdf_filename': 'Attestation-%s.pdf' % rec.number,
+            })
+
+    def action_generate_pdf(self):
+        self._generate_pdf()
+        return True
