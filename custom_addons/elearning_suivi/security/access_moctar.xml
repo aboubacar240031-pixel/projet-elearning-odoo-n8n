@@ -1,3 +1,142 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Droits sur les modèles -->
+    <record id="access_course_rule_teacher" model="ir.model.access">
+        <field name="name">course_rule teacher</field>
+        <field name="model_id" ref="model_elearning_course_rule"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_course_rule_admin" model="ir.model.access">
+        <field name="name">course_rule admin</field>
+        <field name="model_id" ref="model_elearning_course_rule"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_course_rule_system" model="ir.model.access">
+        <field name="name">course_rule system</field>
+        <field name="model_id" ref="model_elearning_course_rule"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_course_rule_student" model="ir.model.access">
+        <field name="name">course_rule student</field>
+        <field name="model_id" ref="model_elearning_course_rule"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="access_attendance_teacher" model="ir.model.access">
+        <field name="name">attendance teacher</field>
+        <field name="model_id" ref="model_elearning_attendance"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_attendance_admin" model="ir.model.access">
+        <field name="name">attendance admin</field>
+        <field name="model_id" ref="model_elearning_attendance"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_attendance_system" model="ir.model.access">
+        <field name="name">attendance system</field>
+        <field name="model_id" ref="model_elearning_attendance"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_attendance_student" model="ir.model.access">
+        <field name="name">attendance student</field>
+        <field name="model_id" ref="model_elearning_attendance"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="access_summary_teacher" model="ir.model.access">
+        <field name="name">progress_summary teacher</field>
+        <field name="model_id" ref="model_elearning_progress_summary"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_summary_admin" model="ir.model.access">
+        <field name="name">progress_summary admin</field>
+        <field name="model_id" ref="model_elearning_progress_summary"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_summary_system" model="ir.model.access">
+        <field name="name">progress_summary system</field>
+        <field name="model_id" ref="model_elearning_progress_summary"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="access_summary_student" model="ir.model.access">
+        <field name="name">progress_summary student</field>
+        <field name="model_id" ref="model_elearning_progress_summary"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- RM9 : l'étudiant ne voit que ses propres données -->
+    <record id="rule_attendance_student" model="ir.rule">
+        <field name="name">Présences : étudiant = les siennes</field>
+        <field name="model_id" ref="model_elearning_attendance"/>
+        <field name="domain_force">[('student_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_student'))]"/>
+    </record>
+    <record id="rule_summary_student" model="ir.rule">
+        <field name="name">Synthèses : étudiant = les siennes</field>
+        <field name="model_id" ref="model_elearning_progress_summary"/>
+        <field name="domain_force">[('student_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_student'))]"/>
+    </record>
+
+    <!-- Enseignants et administrateurs voient tout -->
+    <record id="rule_attendance_staff" model="ir.rule">
+        <field name="name">Présences : personnel = tout</field>
+        <field name="model_id" ref="model_elearning_attendance"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_teacher')), (4, ref('group_admin')), (4, ref('base.group_system'))]"/>
+    </record>
+    <record id="rule_summary_staff" model="ir.rule">
+        <field name="name">Synthèses : personnel = tout</field>
+        <field name="model_id" ref="model_elearning_progress_summary"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_teacher')), (4, ref('group_admin')), (4, ref('base.group_system'))]"/>
+    </record>
 </odoo>
