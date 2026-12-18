@@ -24,7 +24,17 @@ class ElearningCertificate(models.Model):
             if not vals.get('number'):
                 vals['number'] = self.env['ir.sequence'].next_by_code(
                     'elearning.certificate')
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        for rec in records:
+            try:
+                with self.env.cr.savepoint():
+                    rec._generate_pdf()
+            except Exception as exc:
+                rec.write({
+                    'send_state': 'error',
+                    'error_message': 'Génération du PDF impossible : %s' % exc,
+                })
+        return records
 
     _unique_student_course = models.Constraint(
         'UNIQUE(student_id, course_id)',
