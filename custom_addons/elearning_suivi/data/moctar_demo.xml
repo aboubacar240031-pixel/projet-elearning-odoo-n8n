@@ -1,3 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data noupdate="1">
+
+        <!-- ===== Cours 1 : Python ===== -->
+        <record id="demo_course_1" model="slide.channel">
+            <field name="name">Introduction à Python</field>
+            <field name="is_published" eval="True"/>
+        </record>
+        <record id="demo_slide_1_1" model="slide.slide">
+            <field name="name">Qu'est-ce que Python ?</field>
+            <field name="channel_id" ref="demo_course_1"/>
+            <field name="slide_category">article</field>
+            <field name="is_published" eval="True"/>
+            <field name="sequence">1</field>
+            <field name="html_content" type="html"><p>Python est un langage de programmation créé en 1991 par Guido van Rossum. Il est interprété : le code est exécuté ligne par ligne, sans étape de compilation séparée. Sa syntaxe est proche de l'anglais, ce qui le rend lisible et adapté aux débutants. Python est utilisé dans de nombreux domaines : développement web, analyse de données, intelligence artificielle, automatisation et scripts système. Odoo, la plateforme de ce projet, est elle-même écrite en Python. Pour exécuter un programme, on écrit un fichier avec l'extension .py et on le lance avec la commande python nom_du_fichier.py. L'instruction print("Bonjour") affiche le texte Bonjour à l'écran.</p></field>
+        </record>
+        <record id="demo_slide_1_2" model="slide.slide">
+            <field name="name">Variables et types de données</field>
+            <field name="channel_id" ref="demo_course_1"/>
+            <field name="slide_category">article</field>
+            <field name="is_published" eval="True"/>
+            <field name="sequence">2</field>
+            <field name="html_content" type="html"><p>Une variable est un nom qui désigne une valeur stockée en mémoire. En Python, on la crée simplement avec le signe égal : age = 20. Il n'est pas nécessaire de déclarer son type à l'avance. Les principaux types sont : int pour les nombres entiers (par exemple 7), float pour les nombres décimaux (par exemple 3.14), str pour le texte (par exemple "Python") et bool pour les valeurs vrai ou faux (True ou False). La fonction type() indique le type d'une variable. On peut convertir une valeur avec int(), float() ou str(). Les noms de variables s'écrivent en minuscules, avec des underscores pour séparer les mots, par exemple note_finale. Python distingue les majuscules des minuscules : Age et age sont deux variables différentes.</p></field>
+        </record>
+        <record id="demo_slide_1_3" model="slide.slide">
+            <field name="name">Conditions et boucles</field>
+            <field name="channel_id" ref="demo_course_1"/>
+            <field name="slide_category">article</field>
+            <field name="is_published" eval="True"/>
+            <field name="sequence">3</field>
+            <field name="html_content" type="html"><p>Une condition permet d'exécuter du code seulement si un critère est vrai. Elle utilise les mots if, elif et else. Exemple : si note est supérieure ou égale à 10, afficher "Admis", sinon afficher "Refusé". Les opérateurs de comparaison sont ==, !=, puis les signes plus petit et plus grand, avec ou sans égalité. En Python, les blocs de code sont définis par l'indentation, c'est-à-dire un décalage de 4 espaces après les deux-points. Une boucle répète des instructions. La boucle for parcourt une suite de valeurs, par exemple for i in range(5) répète cinq fois avec i valant de 0 à 4. La boucle while répète tant qu'une condition reste vraie. Il faut s'assurer que la condition finit par devenir fausse, sinon la boucle ne s'arrête jamais.</p></field>
+        </record>
+
+        <!-- ===== Cours 2 : Réseaux ===== -->
+        <record id="demo_course_2" model="slide.channel">
+            <field name="name">Bases des réseaux informatiques</field>
+            <field name="is_published" eval="True"/>
+        </record>
+        <record id="demo_slide_2_1" model="slide.slide">
+            <field name="name">Qu'est-ce qu'un réseau ?</field>
+            <field name="channel_id" ref="demo_course_2"/>
+            <field name="slide_category">article</field>
+            <field name="is_published" eval="True"/>
+            <field name="sequence">1</field>
+            <field name="html_content" type="html"><p>Un réseau informatique est un ensemble d'appareils (ordinateurs, téléphones, imprimantes, serveurs) reliés entre eux pour échanger des données et partager des ressources. On distingue plusieurs types de réseaux selon leur taille : le LAN (Local Area Network) couvre un espace restreint comme une maison ou une école ; le WAN (Wide Area Network) relie des sites éloignés, et Internet est le plus grand WAN du monde. Les appareils sont connectés par des câbles (par exemple Ethernet) ou par des ondes radio (Wi-Fi). Un switch relie les appareils d'un même réseau local, tandis qu'un routeur relie plusieurs réseaux entre eux, par exemple votre réseau domestique à Internet. Un serveur est un ordinateur qui fournit un service, comme une page web ou un fichier, aux machines clientes qui le demandent.</p></field>
+        </record>
+        <record id="demo_slide_2_2" model="slide.slide">
+            <field name="name">Adresses IP et modèle en couches</field>
+            <field name="channel_id" ref="demo_course_2"/>
+            <field name="slide_category">article</field>
+            <field name="is_published" eval="True"/>
+            <field name="sequence">2</field>
+            <field name="html_content" type="html"><p>Chaque appareil d'un réseau possède une adresse IP qui permet de l'identifier. L'adresse IPv4 est composée de quatre nombres entre 0 et 255 séparés par des points, par exemple 192.168.1.10. Comme les adresses IPv4 se font rares, l'IPv6, plus longue, la remplace progressivement. Une adresse est privée si elle sert uniquement à l'intérieur d'un réseau local (par exemple celles qui commencent par 192.168), et publique si elle est visible sur Internet. Le masque de sous-réseau indique quelle partie de l'adresse désigne le réseau et laquelle désigne l'appareil. Le modèle OSI décrit la communication réseau en 7 couches : physique, liaison de données, réseau, transport, session, présentation et application. Chaque couche a un rôle précis et ne parle qu'aux couches voisines, ce qui facilite le diagnostic des pannes.</p></field>
+        </record>
+        <record id="demo_slide_2_3" model="slide.slide">
+            <field name="name">Protocoles courants : HTTP, DNS et DHCP</field>
+            <field name="channel_id" ref="demo_course_2"/>
+            <field name="slide_category">article</field>
+            <field name="is_published" eval="True"/>
+            <field name="sequence">3</field>
+            <field name="html_content" type="html"><p>Un protocole est un ensemble de règles qui permet à deux machines de se comprendre. Le protocole HTTP sert à échanger des pages web entre un navigateur et un serveur ; sa version sécurisée, HTTPS, chiffre les données. Le DNS (Domain Name System) fonctionne comme un annuaire : il traduit un nom de domaine facile à retenir, comme example.com, en adresse IP, que les machines utilisent réellement. Le DHCP (Dynamic Host Configuration Protocol) attribue automatiquement une adresse IP à chaque appareil qui se connecte au réseau, ce qui évite de la saisir à la main. Le protocole TCP assure que les données arrivent complètes et dans l'ordre, alors qu'UDP est plus rapide mais ne garantit pas la livraison, ce qui convient au streaming vidéo ou aux jeux en ligne.</p></field>
+        </record>
+
+        <!-- ===== Seuils ===== -->
+        <record id="demo_rule_1" model="elearning.course_rule">
+            <field name="course_id" ref="demo_course_1"/>
+            <field name="min_score">10</field>
+            <field name="min_attendance_rate">75</field>
+        </record>
+        <record id="demo_rule_2" model="elearning.course_rule">
+            <field name="course_id" ref="demo_course_2"/>
+            <field name="min_score">10</field>
+            <field name="min_attendance_rate">75</field>
+        </record>
+
+        <!-- ===== Présences, cours 1, 4 séances ===== -->
+        <!-- Étudiant 1 : 4 présences -->
+        <record id="demo_att_1_1" model="elearning.attendance"><field name="student_id" ref="demo_student_1"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-02</field><field name="state">present</field></record>
+        <record id="demo_att_1_2" model="elearning.attendance"><field name="student_id" ref="demo_student_1"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-09</field><field name="state">present</field></record>
+        <record id="demo_att_1_3" model="elearning.attendance"><field name="student_id" ref="demo_student_1"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-16</field><field name="state">present</field></record>
+        <record id="demo_att_1_4" model="elearning.attendance"><field name="student_id" ref="demo_student_1"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-23</field><field name="state">present</field></record>
+        <!-- Étudiant 2 : 2 présences, 2 absences (50 %) -->
+        <record id="demo_att_2_1" model="elearning.attendance"><field name="student_id" ref="demo_student_2"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-02</field><field name="state">present</field></record>
+        <record id="demo_att_2_2" model="elearning.attendance"><field name="student_id" ref="demo_student_2"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-09</field><field name="state">absent</field></record>
+        <record id="demo_att_2_3" model="elearning.attendance"><field name="student_id" ref="demo_student_2"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-16</field><field name="state">present</field></record>
+        <record id="demo_att_2_4" model="elearning.attendance"><field name="student_id" ref="demo_student_2"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-23</field><field name="state">absent</field></record>
+        <!-- Étudiant 3 : 4 présences -->
+        <record id="demo_att_3_1" model="elearning.attendance"><field name="student_id" ref="demo_student_3"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-02</field><field name="state">present</field></record>
+        <record id="demo_att_3_2" model="elearning.attendance"><field name="student_id" ref="demo_student_3"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-09</field><field name="state">present</field></record>
+        <record id="demo_att_3_3" model="elearning.attendance"><field name="student_id" ref="demo_student_3"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-16</field><field name="state">present</field></record>
+        <record id="demo_att_3_4" model="elearning.attendance"><field name="student_id" ref="demo_student_3"/><field name="course_id" ref="demo_course_1"/><field name="session_date">2026-11-23</field><field name="state">present</field></record>
+        <!-- Étudiant 4 : aucune séance -->
+
+        <!-- ===== Synthèses ===== -->
+        <record id="demo_summary_1" model="elearning.progress_summary"><field name="student_id" ref="demo_student_1"/><field name="course_id" ref="demo_course_1"/></record>
+        <record id="demo_summary_2" model="elearning.progress_summary"><field name="student_id" ref="demo_student_2"/><field name="course_id" ref="demo_course_1"/></record>
+        <record id="demo_summary_3" model="elearning.progress_summary"><field name="student_id" ref="demo_student_3"/><field name="course_id" ref="demo_course_1"/></record>
+        <record id="demo_summary_4" model="elearning.progress_summary"><field name="student_id" ref="demo_student_4"/><field name="course_id" ref="demo_course_1"/></record>
+
+    </data>
 </odoo>

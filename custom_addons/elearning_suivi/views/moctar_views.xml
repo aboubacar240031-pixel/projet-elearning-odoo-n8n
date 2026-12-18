@@ -153,4 +153,25 @@
               action="action_attendance" sequence="20"/>
     <menuitem id="menu_progress_summary" name="Synthèses étudiants" parent="menu_suivi"
               action="action_progress_summary" sequence="30"/>
+
+                  <!-- ===== Portail : Mon suivi ===== -->
+    <template id="portal_my_suivi" name="Mon suivi">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-4">
+                <h1>Mon suivi</h1>
+                <t t-if="not summaries">
+                    <p class="text-muted">Aucune donnée de suivi pour le moment.</p>
+                </t>
+                <div t-foreach="summaries" t-as="s" class="card mb-3">
+                    <div class="card-body">
+                        <h4 t-out="s.course_id.name"/>
+                        <p>Taux d'assiduité : <b t-out="s.attendance_rate"/> % (minimum <t t-out="s.min_attendance_rate"/> %)</p>
+                        <p>Moyenne : <b t-out="s.average_score"/> / 20 (minimum <t t-out="s.min_score"/>)</p>
+                        <p t-if="s.is_eligible" class="text-success fw-bold">Éligible à l'attestation</p>
+                        <p t-else="" class="text-danger fw-bold">Non éligible : <t t-out="s.eligibility_message"/></p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
 </odoo>
