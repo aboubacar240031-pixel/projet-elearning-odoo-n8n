@@ -1,4 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <!-- Données de démonstration de la partie projet/rendus/notation (Moussa) -->
+<odoo noupdate="1">
+    <!-- Cours de secours local pour démo Moussa (en attendant demo_course_1 de Moctar) -->
+    <record id="moussa_demo_course_1" model="slide.channel">
+        <field name="name">Cours Démo 1 (E-Learning)</field>
+        <field name="channel_type">training</field>
+        <field name="enroll">public</field>
+    </record>
+
+    <!-- Projet 1 (créé en brouillon, publié après ajout des critères = 100%) -->
+    <record id="demo_project_1" model="elearning.project">
+        <field name="name">TP 1 - Modélisation &amp; Architecture</field>
+        <field name="course_id" ref="moussa_demo_course_1"/>
+        <field name="description">&lt;p&gt;Concevoir le modèle de données et les diagrammes.&lt;/p&gt;</field>
+        <field name="deadline">2026-12-31 23:59:59</field>
+        <field name="is_published">False</field>
+    </record>
+
+    <record id="demo_criterion_1_a" model="elearning.grade.criterion">
+        <field name="project_id" ref="demo_project_1"/>
+        <field name="name">Analyse &amp; Modèle</field>
+        <field name="weight">40.0</field>
+        <field name="max_score">20.0</field>
+    </record>
+    <record id="demo_criterion_1_b" model="elearning.grade.criterion">
+        <field name="project_id" ref="demo_project_1"/>
+        <field name="name">Qualité technique</field>
+        <field name="weight">40.0</field>
+        <field name="max_score">20.0</field>
+    </record>
+    <record id="demo_criterion_1_c" model="elearning.grade.criterion">
+        <field name="project_id" ref="demo_project_1"/>
+        <field name="name">Documentation</field>
+        <field name="weight">20.0</field>
+        <field name="max_score">20.0</field>
+    </record>
+
+    <record id="demo_project_1" model="elearning.project">
+        <field name="is_published">True</field>
+    </record>
+
+    <!-- Projet 2 (créé en brouillon, publié après ajout des critères = 100%) -->
+    <record id="demo_project_2" model="elearning.project">
+        <field name="name">TP 2 - Intégration &amp; Tests</field>
+        <field name="course_id" ref="moussa_demo_course_1"/>
+        <field name="description">&lt;p&gt;Déployer, sécuriser et valider les cas de test.&lt;/p&gt;</field>
+        <field name="deadline">2026-12-31 23:59:59</field>
+        <field name="is_published">False</field>
+    </record>
+
+    <record id="demo_criterion_2_a" model="elearning.grade.criterion">
+        <field name="project_id" ref="demo_project_2"/>
+        <field name="name">Fonctionnalités</field>
+        <field name="weight">50.0</field>
+        <field name="max_score">20.0</field>
+    </record>
+    <record id="demo_criterion_2_b" model="elearning.grade.criterion">
+        <field name="project_id" ref="demo_project_2"/>
+        <field name="name">Sécurité &amp; Droits</field>
+        <field name="weight">30.0</field>
+        <field name="max_score">20.0</field>
+    </record>
+    <record id="demo_criterion_2_c" model="elearning.grade.criterion">
+        <field name="project_id" ref="demo_project_2"/>
+        <field name="name">Présentation</field>
+        <field name="weight">20.0</field>
+        <field name="max_score">20.0</field>
+    </record>
+
+    <record id="demo_project_2" model="elearning.project">
+        <field name="is_published">True</field>
+    </record>
+
+    <!-- Rendus validés - demo_student_1 (14 et 16 -> moyenne 15) -->
+    <record id="demo_sub_s1_p1" model="elearning.submission">
+        <field name="project_id" ref="demo_project_1"/>
+        <field name="student_id" ref="elearning_suivi.demo_student_1"/>
+        <field name="submitted_date">2026-12-10 10:00:00</field>
+        <field name="state">validated</field>
+    </record>
+    <record id="demo_grade_s1_p1" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s1_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_a"/>
+        <field name="score">14.0</field>
+    </record>
+
+    <record id="demo_sub_s1_p2" model="elearning.submission">
+        <field name="project_id" ref="demo_project_2"/>
+        <field name="student_id" ref="elearning_suivi.demo_student_1"/>
+        <field name="submitted_date">2026-12-15 10:00:00</field>
+        <field name="state">validated</field>
+    </record>
+    <record id="demo_grade_s1_p2" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s1_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_a"/>
+        <field name="score">16.0</field>
+    </record>
+
+    <!-- Rendus validés - demo_student_2 (12 et 14 -> moyenne 13) -->
+    <record id="demo_sub_s2_p1" model="elearning.submission">
+        <field name="project_id" ref="demo_project_1"/>
+        <field name="student_id" ref="elearning_suivi.demo_student_2"/>
+        <field name="submitted_date">2026-12-10 11:00:00</field>
+        <field name="state">validated</field>
+    </record>
+    <record id="demo_grade_s2_p1" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s2_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_a"/>
+        <field name="score">12.0</field>
+    </record>
+
+    <record id="demo_sub_s2_p2" model="elearning.submission">
+        <field name="project_id" ref="demo_project_2"/>
+        <field name="student_id" ref="elearning_suivi.demo_student_2"/>
+        <field name="submitted_date">2026-12-15 11:00:00</field>
+        <field name="state">validated</field>
+    </record>
+    <record id="demo_grade_s2_p2" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s2_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_a"/>
+        <field name="score">14.0</field>
+    </record>
+
+    <!-- Rendus validés - demo_student_3 (8 et 8 -> moyenne 8) -->
+    <record id="demo_sub_s3_p1" model="elearning.submission">
+        <field name="project_id" ref="demo_project_1"/>
+        <field name="student_id" ref="elearning_suivi.demo_student_3"/>
+        <field name="submitted_date">2026-12-10 12:00:00</field>
+        <field name="state">validated</field>
+    </record>
+    <record id="demo_grade_s3_p1" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s3_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_a"/>
+        <field name="score">8.0</field>
+    </record>
+
+    <record id="demo_sub_s3_p2" model="elearning.submission">
+        <field name="project_id" ref="demo_project_2"/>
+        <field name="student_id" ref="elearning_suivi.demo_student_3"/>
+        <field name="submitted_date">2026-12-15 12:00:00</field>
+        <field name="state">validated</field>
+    </record>
+    <record id="demo_grade_s3_p2" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s3_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_a"/>
+        <field name="score">8.0</field>
+    </record>
+
+    <!-- demo_student_4 : volontairement aucun rendu validé -->
 </odoo>
