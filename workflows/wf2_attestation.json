@@ -31,7 +31,7 @@
             {
               "id": "96d5120a-f4af-4149-bc7d-d2b6b7623829",
               "name": "student_id",
-              "value": "={{ 6 }}",
+              "value": "={{ 8 }}",
               "type": "number"
             },
             {
@@ -422,6 +422,187 @@
       ],
       "id": "9624b8be-214f-4d6c-a5e1-1c6660b157cc",
       "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "resource": "custom",
+        "operation": "get",
+        "customResource": {
+          "__rl": true,
+          "value": "elearning.certificate",
+          "mode": "list",
+          "cachedResultName": "Attestation E-Learning"
+        },
+        "recordId": {
+          "__rl": true,
+          "value": "={{ $('Certificat').item.json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "fieldsList": "pdf, pdf_filename, number"
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        -288
+      ],
+      "id": "a292cfcf-972e-444e-bc69-080835258e7f",
+      "name": "Lire PDF",
+      "credentials": {
+        "odooApi": {
+          "id": "vj1Ep8VpIaHnd25G",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "pdf",
+        "options": {
+          "fileName": "={{ $json.pdf_filename }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1776,
+        -288
+      ],
+      "id": "d06a0769-1580-47d3-ab0b-16b0ec902673",
+      "name": "Fichier PDF"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Tu rédiges un court message de félicitations en français, 3 phrases maximum, chaleureux et professionnel, pour un étudiant qui reçoit son attestation de réussite. Nom : {{ $('Etudiant').item.json.name }}. Cours : {{ $('Donnees').item.json.course_name }}. Moyenne : {{ $('Donnees').item.json.average_score }} sur 20. Assiduité : {{ $('Donnees').item.json.attendance_rate }} %. Réponds uniquement avec le texte du message, sans titre ni guillemets."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        -288
+      ],
+      "id": "5db2e197-f876-48df-b07f-a9da8e1d8516",
+      "name": "Message IA",
+      "retryOnFail": true,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rNr0YLFgD312NEdK",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "attestations@isg-sousse.local",
+        "toEmail": "={{ $('Etudiant').item.json.email }}",
+        "subject": "={{ \"Votre attestation \" + $('Lire PDF').item.json.number }}",
+        "emailFormat": "text",
+        "text": "={{ $('Message IA').item.json.content?.parts?.[0]?.text || $('Message IA').item.json.text || '' }}",
+        "options": {
+          "fileAttachments": "data"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        -352
+      ],
+      "id": "8c0365b7-6045-4d5e-b17a-9a406c130d82",
+      "name": "Envoyer email",
+      "webhookId": "7fb163f4-d247-4629-93df-68ee681b01fb",
+      "credentials": {
+        "smtp": {
+          "id": "3CpG4ZxXQzH0BXF9",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: \"2.0\", method: \"call\", params: { service: \"object\", method: \"execute_kw\", args: [\"db_projet_erp\", 2, \"admin\", \"elearning.certificate\", \"write\", [[$('Certificat').item.json.id], { send_state: \"sent\" }]] }, id: 1 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2368,
+        -448
+      ],
+      "id": "52c88a6b-f99c-42ca-86ec-98f53c3a2aa2",
+      "name": "Marquer envoyee"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: \"2.0\", method: \"call\", params: { service: \"object\", method: \"execute_kw\", args: [\"db_projet_erp\", 2, \"admin\", \"elearning.certificate\", \"write\", [[$('Certificat').item.json.id], { send_state: \"error\", error_message: JSON.stringify($json) }]] }, id: 1 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2352,
+        -176
+      ],
+      "id": "e69e4d64-a4cb-4e19-b05f-e99d8f33312a",
+      "name": "Marquer erreur"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"error\", \"message\": \"Envoi impossible pour l'attestation \" + $('Certificat').item.json.id } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2624,
+        -144
+      ],
+      "id": "7eed5613-bb34-4637-8feb-142574274032",
+      "name": "Respond to Webhook3",
+      "executeOnce": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"sent\", \"message\": \"Attestation \" + $('Lire PDF').item.json.number + \" envoyée à \" + $('Etudiant').item.json.email } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2592,
+        -448
+      ],
+      "id": "d672545c-0121-4d08-97f3-0d7a6b59c53d",
+      "name": "Respond to Webhook4"
     }
   ],
   "pinData": {},
@@ -479,7 +660,13 @@
     },
     "Certificat": {
       "main": [
-        [],
+        [
+          {
+            "node": "Message IA",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Deja emise ?",
@@ -506,6 +693,79 @@
           }
         ]
       ]
+    },
+    "Lire PDF": {
+      "main": [
+        [
+          {
+            "node": "Fichier PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fichier PDF": {
+      "main": [
+        [
+          {
+            "node": "Envoyer email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message IA": {
+      "main": [
+        [
+          {
+            "node": "Lire PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer email": {
+      "main": [
+        [
+          {
+            "node": "Marquer envoyee",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marquer erreur": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marquer envoyee": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -513,7 +773,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "bb362b87-ea5b-434d-b666-d8c2d10702f5",
+  "versionId": "d726fe62-3d5c-4022-93c8-bb0ac5a44183",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "b865486f0ee3cde0b6a0f5428bb582fd1462d1e8091e947c6b3e05af32d04e40"
