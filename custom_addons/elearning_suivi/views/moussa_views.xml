@@ -129,10 +129,23 @@
         </field>
     </record>
 
-    <record id="action_elearning_submission" model="ir.actions.act_window">
+        <record id="view_elearning_submission_pivot" model="ir.ui.view">
+        <field name="name">elearning.submission.pivot</field>
+        <field name="model">elearning.submission</field>
+        <field name="arch" type="xml">
+            <pivot string="Tableau de bord des notes" sample="1">
+                <field name="course_id" type="row"/>
+                <field name="project_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="final_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+<record id="action_elearning_submission" model="ir.actions.act_window">
         <field name="name">Rendus &amp; Notes</field>
         <field name="res_model">elearning.submission</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,pivot</field>
     </record>
 
     <!-- Menus sous menu_root -->
@@ -142,4 +155,104 @@
               parent="menu_elearning_projects_root" action="action_elearning_project" sequence="10"/>
     <menuitem id="menu_elearning_submission" name="Rendus &amp; Notes"
               parent="menu_elearning_projects_root" action="action_elearning_submission" sequence="20"/>
+    <template id="portal_my_projects_template" name="Mes projets">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <h1 class="mb-4">Mes projets</h1>
+
+                <t t-if="message">
+                    <div class="alert alert-success" role="alert">
+                        <t t-esc="message"/>
+                    </div>
+                </t>
+                <t t-if="error">
+                    <div class="alert alert-danger" role="alert">
+                        <t t-esc="error"/>
+                    </div>
+                </t>
+
+                <t t-if="not projects">
+                    <div class="alert alert-info">
+                        Aucun projet disponible pour vos cours actuellement.
+                    </div>
+                </t>
+
+                <div class="row g-4">
+                    <t t-foreach="projects" t-as="project">
+                        <t t-set="sub" t-value="submissions_by_project.get(project.id)"/>
+                        <t t-set="is_expired" t-value="bool(project.deadline and now and now &gt; project.deadline)"/>
+                        <div class="col-12">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                        <div>
+                                            <h4 class="card-title mb-1">
+                                                <t t-esc="project.name"/>
+                                            </h4>
+                                            <div class="text-muted small">
+                                                Cours : <t t-esc="project.course_id.name or '-'"/>
+                                                <t t-if="project.deadline">
+                                                    | Date limite : <t t-esc="project.deadline"/>
+                                                </t>
+                                            </div>
+                                        </div>
+                                        <span class="badge bg-secondary">
+                                            <t t-esc="sub.state if sub else 'non_depose'"/>
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3" t-if="project.description">
+                                        <t t-raw="project.description"/>
+                                    </div>
+
+                                    <t t-if="(not sub or sub.state in ('draft', 'submitted', 'graded') or is_admin) and (not is_expired or is_admin)">
+                                        <form t-att-action="'/my/projects/%s/submit' % project.id"
+                                              method="post"
+                                              enctype="multipart/form-data"
+                                              class="mt-3 d-flex flex-wrap gap-2 align-items-center">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <input type="file"
+                                                   name="submission_file"
+                                                   accept=".pdf,.zip,.doc,.docx"
+                                                   class="form-control"
+                                                   style="max-width: 360px;"
+                                                   required="required"/>
+                                            <button type="submit" class="btn btn-primary">
+                                                <t t-if="sub">Mettre à jour le rendu</t>
+                                                <t t-else="">Déposer le projet</t>
+                                            </button>
+                                        </form>
+                                    </t>
+                                    <t t-elif="is_expired and not is_admin">
+                                        <div class="text-danger small mt-2">
+                                            Date limite dépassée — dépôt fermé.
+                                        </div>
+                                    </t>
+
+                                    <t t-if="sub and sub.state == 'validated'">
+                                        <div class="alert alert-success mt-3 mb-0">
+                                            <strong>Note finale : <t t-esc="round(sub.final_score, 2)"/> / 20</strong>
+                                            <ul class="mt-2 mb-0" t-if="sub.grade_line_ids">
+                                                <t t-foreach="sub.grade_line_ids" t-as="line">
+                                                    <li>
+                                                        <strong><t t-esc="line.criterion_id.name"/></strong>
+                                                        (<t t-esc="line.criterion_id.weight"/>%) :
+                                                        <t t-esc="line.score"/> / <t t-esc="line.criterion_id.max_score"/>
+                                                        <t t-if="line.comment">
+                                                            — <em><t t-esc="line.comment"/></em>
+                                                        </t>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
 </odoo>
