@@ -66,3 +66,49 @@ Pour appliquer une modification du code après un `git pull` :
 
     docker compose exec odoo odoo -u elearning_suivi -d db_projet_erp --stop-after-init
     docker compose restart odoo
+
+## Configuration de n8n
+
+1. Ouvrir http://localhost:5678 et créer le compte propriétaire.
+2. Créer trois credentials, **avec exactement ces noms** (les workflows y font référence) :
+
+| Nom | Type | Réglages |
+|---|---|---|
+| `Odoo account` | Odoo API | URL `http://odoo:8069`, base `db_projet_erp`, votre email, mot de passe `admin` |
+| `Mailpit` | SMTP | Host `mailpit`, port `1025`, user `test`, password `test`, SSL désactivé |
+| `Gemini` | Google Gemini(PaLM) Api | votre clé de https://aistudio.google.com |
+
+La clé Gemini ne doit **jamais** être enregistrée dans Git.
+
+3. Importer les workflows : menu `...` d'un workflow, puis **Import**, fichier du dossier `workflows/`.
+
+## Workflow 2 : attestation automatique
+
+Fichier : `workflows/wf2_attestation.json`. Il est déclenché par un webhook.
+
+1. Lit l'étudiant dans Odoo.
+2. Vérifie l'éligibilité.
+3. Si éligible : crée l'attestation (le PDF est généré par Odoo), fait rédiger un message de félicitations par Gemini, envoie l'email avec le PDF et marque l'attestation comme envoyée.
+4. Si l'attestation existe déjà : répond sans créer de doublon.
+5. Si non éligible : envoie un email à l'étudiant et à l'enseignant.
+6. Si l'envoi échoue : l'attestation passe à l'état Erreur avec le message.
+
+Tester le webhook après avoir publié le workflow :
+
+    Invoke-RestMethod -Method Post -Uri http://localhost:5678/webhook/attestation -ContentType 'application/json' -Body '{"summary_id": 1}'
+
+Les scénarios de test sont décrits dans `docs/wf2-tests.md`.
+
+## Structure du dépôt
+
+    custom_addons/elearning_suivi/   module Odoo personnalisé
+    workflows/                       exports JSON des workflows n8n
+    config/odoo.conf                 configuration d'Odoo
+    docs/                            documentation et scénarios de test
+    docker-compose.yml               Odoo, PostgreSQL, n8n et Mailpit
+
+## Règles de travail
+
+- Une branche par tâche (`feature/prenom-sujet`), puis une Pull Request relue par le chef d'équipe.
+- Chacun modifie uniquement ses propres fichiers.
+- Aucun mot de passe ni clé d'API dans le dépôt.
