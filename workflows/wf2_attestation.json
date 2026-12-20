@@ -1,0 +1,890 @@
+{
+  "name": "WF2 Attestation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "attestation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bc7090e5-f9aa-4369-bc92-f0b28f7e68fd",
+      "name": "Webhook",
+      "webhookId": "9b85a696-0d2f-47ae-8274-f720a378d36a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2fa2b6cb-0e1f-4845-871a-f45b6a90f151",
+              "name": "summary_id",
+              "value": "={{ $json.body.summary_id }}",
+              "type": "number"
+            },
+            {
+              "id": "96d5120a-f4af-4149-bc7d-d2b6b7623829",
+              "name": "student_id",
+              "value": "={{ 9 }}",
+              "type": "number"
+            },
+            {
+              "id": "da71992f-1e63-4a09-80a5-1437e264caa9",
+              "name": "course_name",
+              "value": "=Cours test",
+              "type": "string"
+            },
+            {
+              "id": "ff24b25c-abbb-4003-94a0-d434dbfd73e2",
+              "name": "average_score",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "fc46e3df-2473-434c-af83-e9ad363ee961",
+              "name": "attendance_rate",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "439be934-6ecd-42f5-a972-ac8b5941cd30",
+              "name": "is_eligible",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "d93ba4e2-c2d2-46b8-a02a-6e57b5de38e9",
+              "name": "min_score",
+              "value": "10",
+              "type": "number"
+            },
+            {
+              "id": "c27e377f-6b25-4e50-adb1-1be4b85c0a13",
+              "name": "min_attendance_rate",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "410b87a1-d20a-4578-a321-297044e87ab5",
+              "name": "course_id",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": false
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0fd25871-541c-4817-a5d8-ca79e67861fd",
+      "name": "Donnees"
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "operation": "get",
+        "contactId": {
+          "__rl": true,
+          "value": "={{ $json.student_id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "71f5896b-4611-42da-95ba-6e05318130b5",
+      "name": "Etudiant",
+      "credentials": {
+        "odooApi": {
+          "id": "vj1Ep8VpIaHnd25G",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5cb7b670-36fd-4899-a806-841923027eec",
+              "leftValue": "={{ $('Donnees').item.json.is_eligible }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "73c79461-3442-41ed-8542-4db64d45becc",
+      "name": "Eligible ?"
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "resource": "custom",
+        "operation": "create",
+        "customResource": {
+          "__rl": true,
+          "value": "elearning.certificate",
+          "mode": "list",
+          "cachedResultName": "Attestation E-Learning"
+        },
+        "fieldsToSend": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "student_id": "={{ $('Donnees').item.json.student_id }}",
+            "course_id": "={{ $('Donnees').item.json.course_id }}\n"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "course_id",
+              "displayName": "Cours",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "id": "create_uid",
+              "displayName": "Created by",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": false,
+              "removed": true,
+              "type": "string"
+            },
+            {
+              "id": "create_date",
+              "displayName": "Created on",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": false,
+              "removed": true,
+              "type": "dateTime"
+            },
+            {
+              "id": "issue_date",
+              "displayName": "Date d'émission",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "removed": true,
+              "type": "dateTime"
+            },
+            {
+              "id": "display_name",
+              "displayName": "Display Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": false,
+              "removed": true,
+              "type": "string"
+            },
+            {
+              "id": "student_id",
+              "displayName": "Étudiant",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "id": "id",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": false,
+              "removed": true,
+              "type": "number"
+            },
+            {
+              "id": "write_uid",
+              "displayName": "Last Updated by",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": false,
+              "removed": true,
+              "type": "string"
+            },
+            {
+              "id": "write_date",
+              "displayName": "Last Updated on",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": false,
+              "removed": true,
+              "type": "dateTime"
+            },
+            {
+              "id": "error_message",
+              "displayName": "Message d'erreur",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "removed": true,
+              "type": "string"
+            },
+            {
+              "id": "pdf_filename",
+              "displayName": "Nom du fichier PDF",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "removed": true,
+              "type": "string"
+            },
+            {
+              "id": "number",
+              "displayName": "Numéro",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": false,
+              "removed": true,
+              "type": "string"
+            },
+            {
+              "id": "pdf",
+              "displayName": "PDF",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "removed": true,
+              "type": "string"
+            },
+            {
+              "id": "send_state",
+              "displayName": "Statut d'envoi",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "removed": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "En attente",
+                  "value": "pending"
+                },
+                {
+                  "name": "Envoyée",
+                  "value": "sent"
+                },
+                {
+                  "name": "Erreur",
+                  "value": "error"
+                }
+              ]
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "a4362192-0c9a-4115-8446-70ed8b2070ea",
+      "name": "Certificat",
+      "credentials": {
+        "odooApi": {
+          "id": "vj1Ep8VpIaHnd25G",
+          "name": "Odoo account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6f2bf5fa-81f1-44e2-90ea-227118b20010",
+              "leftValue": "={{ String($json.error || '') }}",
+              "rightValue": "existe déjà",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "a84a2c92-a503-4022-82db-bbf8be8a2427",
+      "name": "Deja emise ?"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"sent\", \"message\": \"Attestation déjà émise pour cet étudiant et ce cours\" } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1344,
+        -96
+      ],
+      "id": "944e0dbd-a48f-4610-af7f-70bdc9c2e189",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"error\", \"message\": \"Erreur : \" + String($json.error) } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1344,
+        96
+      ],
+      "id": "9624b8be-214f-4d6c-a5e1-1c6660b157cc",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "resource": "custom",
+        "operation": "get",
+        "customResource": {
+          "__rl": true,
+          "value": "elearning.certificate",
+          "mode": "list",
+          "cachedResultName": "Attestation E-Learning"
+        },
+        "recordId": {
+          "__rl": true,
+          "value": "={{ $('Certificat').item.json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "fieldsList": "pdf, pdf_filename, number"
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        -288
+      ],
+      "id": "a292cfcf-972e-444e-bc69-080835258e7f",
+      "name": "Lire PDF",
+      "credentials": {
+        "odooApi": {
+          "id": "vj1Ep8VpIaHnd25G",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "pdf",
+        "options": {
+          "fileName": "={{ $json.pdf_filename }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1776,
+        -288
+      ],
+      "id": "d06a0769-1580-47d3-ab0b-16b0ec902673",
+      "name": "Fichier PDF"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Tu rédiges un court message de félicitations en français, 3 phrases maximum, chaleureux et professionnel, pour un étudiant qui reçoit son attestation de réussite. Nom : {{ $('Etudiant').item.json.name }}. Cours : {{ $('Donnees').item.json.course_name }}. Moyenne : {{ $('Donnees').item.json.average_score }} sur 20. Assiduité : {{ $('Donnees').item.json.attendance_rate }} %. Réponds uniquement avec le texte du message, sans titre ni guillemets."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        -288
+      ],
+      "id": "5db2e197-f876-48df-b07f-a9da8e1d8516",
+      "name": "Message IA",
+      "retryOnFail": true,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rNr0YLFgD312NEdK",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "attestations@isg-sousse.local",
+        "toEmail": "={{ $('Etudiant').item.json.email }}",
+        "subject": "={{ \"Votre attestation \" + $('Lire PDF').item.json.number }}",
+        "emailFormat": "text",
+        "text": "={{ $('Message IA').item.json.content?.parts?.[0]?.text || $('Message IA').item.json.text || '' }}",
+        "options": {
+          "fileAttachments": "data"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        -352
+      ],
+      "id": "8c0365b7-6045-4d5e-b17a-9a406c130d82",
+      "name": "Envoyer email",
+      "webhookId": "7fb163f4-d247-4629-93df-68ee681b01fb",
+      "credentials": {
+        "smtp": {
+          "id": "3CpG4ZxXQzH0BXF9",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: \"2.0\", method: \"call\", params: { service: \"object\", method: \"execute_kw\", args: [\"db_projet_erp\", 2, \"admin\", \"elearning.certificate\", \"write\", [[$('Certificat').item.json.id], { send_state: \"sent\" }]] }, id: 1 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2368,
+        -448
+      ],
+      "id": "52c88a6b-f99c-42ca-86ec-98f53c3a2aa2",
+      "name": "Marquer envoyee"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: \"2.0\", method: \"call\", params: { service: \"object\", method: \"execute_kw\", args: [\"db_projet_erp\", 2, \"admin\", \"elearning.certificate\", \"write\", [[$('Certificat').item.json.id], { send_state: \"error\", error_message: JSON.stringify($json) }]] }, id: 1 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2352,
+        -176
+      ],
+      "id": "e69e4d64-a4cb-4e19-b05f-e99d8f33312a",
+      "name": "Marquer erreur"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"error\", \"message\": \"Envoi impossible pour l'attestation \" + $('Certificat').item.json.id } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2624,
+        -144
+      ],
+      "id": "7eed5613-bb34-4637-8feb-142574274032",
+      "name": "Respond to Webhook3",
+      "executeOnce": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"sent\", \"message\": \"Attestation \" + $('Lire PDF').item.json.number + \" envoyée à \" + $('Etudiant').item.json.email } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2592,
+        -448
+      ],
+      "id": "d672545c-0121-4d08-97f3-0d7a6b59c53d",
+      "name": "Respond to Webhook4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e45d096a-a009-44e7-98cd-04a7bf132c8c",
+              "name": "reasons",
+              "value": "={{ (() => { const d = $('Donnees').item.json; const l = []; if (d.average_score < d.min_score) l.push(\"moyenne \" + d.average_score + \" sur \" + d.min_score + \" requis\"); if (d.attendance_rate < d.min_attendance_rate) l.push(\"assiduité \" + d.attendance_rate + \" % sur \" + d.min_attendance_rate + \" % requis\"); return l.join(\" ; \"); })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1184,
+        272
+      ],
+      "id": "6220f4c9-a78f-4f88-9fbb-147f90aa5770",
+      "name": "Raisons"
+    },
+    {
+      "parameters": {
+        "fromEmail": "attestations@isg-sousse.local",
+        "toEmail": "={{ $('Etudiant').item.json.email }}",
+        "subject": "Votre attestation : critères non atteints",
+        "emailFormat": "text",
+        "text": "=Bonjour {{ $('Etudiant').item.json.name }}, votre attestation n'a pas pu être délivrée : {{ $('Raisons').item.json.reasons }}. Rapprochez-vous de votre enseignant.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1408,
+        272
+      ],
+      "id": "89bc0a3a-54f7-4b72-9d3c-90e5f584f54e",
+      "name": "Email etudiant refus",
+      "webhookId": "6f8359ee-8f18-4fc3-b28d-1c612fdebc3a",
+      "credentials": {
+        "smtp": {
+          "id": "3CpG4ZxXQzH0BXF9",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "attestations@isg-sousse.local",
+        "toEmail": "demo_teacher@example.com",
+        "subject": "=Attestation refusée : {{ $('Etudiant').item.json.name }}",
+        "emailFormat": "text",
+        "text": "=L'étudiant {{ $('Etudiant').item.json.name }} ne remplit pas les critères : {{ $('Raisons').item.json.reasons }}.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1632,
+        272
+      ],
+      "id": "89626010-2e3d-4b4e-b78c-ba43eb1dde59",
+      "name": "Email enseignant",
+      "webhookId": "7434927a-e6cc-4186-a3f4-3730d1013749",
+      "credentials": {
+        "smtp": {
+          "id": "3CpG4ZxXQzH0BXF9",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"not_eligible\", \"message\": $('Raisons').item.json.reasons } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1856,
+        272
+      ],
+      "id": "fdcf74d0-3164-44ae-a09f-0efcf5a9b553",
+      "name": "Respond to Webhook5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Donnees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Donnees": {
+      "main": [
+        [
+          {
+            "node": "Etudiant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Etudiant": {
+      "main": [
+        [
+          {
+            "node": "Eligible ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eligible ?": {
+      "main": [
+        [
+          {
+            "node": "Certificat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Raisons",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Certificat": {
+      "main": [
+        [
+          {
+            "node": "Message IA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Deja emise ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deja emise ?": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire PDF": {
+      "main": [
+        [
+          {
+            "node": "Fichier PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fichier PDF": {
+      "main": [
+        [
+          {
+            "node": "Envoyer email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message IA": {
+      "main": [
+        [
+          {
+            "node": "Lire PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer email": {
+      "main": [
+        [
+          {
+            "node": "Marquer envoyee",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marquer erreur": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marquer envoyee": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Raisons": {
+      "main": [
+        [
+          {
+            "node": "Email etudiant refus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email etudiant refus": {
+      "main": [
+        [
+          {
+            "node": "Email enseignant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email enseignant": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "eba7348b-bb2a-44f7-9015-2614251ae4e8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b865486f0ee3cde0b6a0f5428bb582fd1462d1e8091e947c6b3e05af32d04e40"
+  },
+  "nodeGroups": [],
+  "id": "9V8f09j9f6bLUgYr",
+  "tags": []
+}

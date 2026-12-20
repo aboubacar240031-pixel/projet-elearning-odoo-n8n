@@ -1,3 +1,5 @@
+import base64
+
 from odoo import api, fields, models
 
 
@@ -22,7 +24,17 @@ class ElearningCertificate(models.Model):
             if not vals.get('number'):
                 vals['number'] = self.env['ir.sequence'].next_by_code(
                     'elearning.certificate')
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        for rec in records:
+            try:
+                with self.env.cr.savepoint():
+                    rec._generate_pdf()
+            except Exception as exc:
+                rec.write({
+                    'send_state': 'error',
+                    'error_message': 'Génération du PDF impossible : %s' % exc,
+                })
+        return records
 
     _unique_student_course = models.Constraint(
         'UNIQUE(student_id, course_id)',
@@ -40,3 +52,18 @@ class ElearningCertificate(models.Model):
 
     pdf = fields.Binary(string='PDF', attachment=True)
     pdf_filename = fields.Char(string='Nom du fichier PDF')
+
+    def _generate_pdf(self):
+        """Génère le PDF de l'attestation et le range dans le champ pdf."""
+        report = self.env['ir.actions.report']
+        for rec in self:
+            content, _fmt = report._render_qweb_pdf(
+                'elearning_suivi.action_report_certificate', rec.ids)
+            rec.write({
+                'pdf': base64.b64encode(content),
+                'pdf_filename': 'Attestation-%s.pdf' % rec.number,
+            })
+
+    def action_generate_pdf(self):
+        self._generate_pdf()
+        return True
