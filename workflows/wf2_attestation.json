@@ -43,19 +43,19 @@
             {
               "id": "ff24b25c-abbb-4003-94a0-d434dbfd73e2",
               "name": "average_score",
-              "value": "15",
+              "value": 8,
               "type": "number"
             },
             {
               "id": "fc46e3df-2473-434c-af83-e9ad363ee961",
               "name": "attendance_rate",
-              "value": 100,
+              "value": 50,
               "type": "number"
             },
             {
               "id": "439be934-6ecd-42f5-a972-ac8b5941cd30",
               "name": "is_eligible",
-              "value": true,
+              "value": false,
               "type": "boolean"
             },
             {
@@ -150,21 +150,6 @@
       ],
       "id": "73c79461-3442-41ed-8542-4db64d45becc",
       "name": "Eligible ?"
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"not_eligible\", \"message\": \"Branche non éligible\" } }}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        928,
-        144
-      ],
-      "id": "a975eff1-d2a9-4bbd-91cc-e32c80427881",
-      "name": "Respond to Webhook1"
     },
     {
       "parameters": {
@@ -603,6 +588,94 @@
       ],
       "id": "d672545c-0121-4d08-97f3-0d7a6b59c53d",
       "name": "Respond to Webhook4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e45d096a-a009-44e7-98cd-04a7bf132c8c",
+              "name": "reasons",
+              "value": "={{ (() => { const d = $('Donnees').item.json; const l = []; if (d.average_score < d.min_score) l.push(\"moyenne \" + d.average_score + \" sur \" + d.min_score + \" requis\"); if (d.attendance_rate < d.min_attendance_rate) l.push(\"assiduité \" + d.attendance_rate + \" % sur \" + d.min_attendance_rate + \" % requis\"); return l.join(\" ; \"); })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1184,
+        272
+      ],
+      "id": "6220f4c9-a78f-4f88-9fbb-147f90aa5770",
+      "name": "Raisons"
+    },
+    {
+      "parameters": {
+        "fromEmail": "attestations@isg-sousse.local",
+        "toEmail": "={{ $('Etudiant').item.json.email }}",
+        "subject": "Votre attestation : critères non atteints",
+        "emailFormat": "text",
+        "text": "=Bonjour {{ $('Etudiant').item.json.name }}, votre attestation n'a pas pu être délivrée : {{ $('Raisons').item.json.reasons }}. Rapprochez-vous de votre enseignant.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1408,
+        272
+      ],
+      "id": "89bc0a3a-54f7-4b72-9d3c-90e5f584f54e",
+      "name": "Email etudiant refus",
+      "webhookId": "6f8359ee-8f18-4fc3-b28d-1c612fdebc3a",
+      "credentials": {
+        "smtp": {
+          "id": "3CpG4ZxXQzH0BXF9",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "attestations@isg-sousse.local",
+        "toEmail": "demo_teacher@example.com",
+        "subject": "=Attestation refusée : {{ $('Etudiant').item.json.name }}",
+        "emailFormat": "text",
+        "text": "=L'étudiant {{ $('Etudiant').item.json.name }} ne remplit pas les critères : {{ $('Raisons').item.json.reasons }}.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1632,
+        272
+      ],
+      "id": "89626010-2e3d-4b4e-b78c-ba43eb1dde59",
+      "name": "Email enseignant",
+      "webhookId": "7434927a-e6cc-4186-a3f4-3730d1013749",
+      "credentials": {
+        "smtp": {
+          "id": "3CpG4ZxXQzH0BXF9",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"not_eligible\", \"message\": $('Raisons').item.json.reasons } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1856,
+        272
+      ],
+      "id": "fdcf74d0-3164-44ae-a09f-0efcf5a9b553",
+      "name": "Respond to Webhook5"
     }
   ],
   "pinData": {},
@@ -651,7 +724,7 @@
         ],
         [
           {
-            "node": "Respond to Webhook1",
+            "node": "Raisons",
             "type": "main",
             "index": 0
           }
@@ -766,6 +839,39 @@
           }
         ]
       ]
+    },
+    "Raisons": {
+      "main": [
+        [
+          {
+            "node": "Email etudiant refus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email etudiant refus": {
+      "main": [
+        [
+          {
+            "node": "Email enseignant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email enseignant": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -773,7 +879,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "d726fe62-3d5c-4022-93c8-bb0ac5a44183",
+  "versionId": "d3a9c16d-4f21-4967-9ace-41c3879fb8f1",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "b865486f0ee3cde0b6a0f5428bb582fd1462d1e8091e947c6b3e05af32d04e40"
