@@ -25,55 +25,55 @@
             {
               "id": "2fa2b6cb-0e1f-4845-871a-f45b6a90f151",
               "name": "summary_id",
-              "value": "={{ $json.body.summary_id }}",
+              "value": "={{ $('Webhook').item.json.body.summary_id }}",
               "type": "number"
             },
             {
               "id": "96d5120a-f4af-4149-bc7d-d2b6b7623829",
               "name": "student_id",
-              "value": "={{ 9 }}",
+              "value": "={{ $('Synthese').item.json.result[0].student_id[0] }}",
               "type": "number"
             },
             {
               "id": "da71992f-1e63-4a09-80a5-1437e264caa9",
-              "name": "course_name",
-              "value": "=Cours test",
+              "name": "=course_name",
+              "value": "={{ $('Synthese').item.json.result[0].course_id[1] }}",
               "type": "string"
             },
             {
               "id": "ff24b25c-abbb-4003-94a0-d434dbfd73e2",
-              "name": "average_score",
-              "value": 15,
+              "name": "=average_score",
+              "value": "={{ $('Synthese').item.json.result[0].average_score }}",
               "type": "number"
             },
             {
               "id": "fc46e3df-2473-434c-af83-e9ad363ee961",
-              "name": "attendance_rate",
-              "value": 100,
+              "name": "=attendance_rate",
+              "value": "={{ $('Synthese').item.json.result[0].attendance_rate }}",
               "type": "number"
             },
             {
               "id": "439be934-6ecd-42f5-a972-ac8b5941cd30",
-              "name": "is_eligible",
-              "value": true,
+              "name": "=is_eligible",
+              "value": "={{ $('Synthese').item.json.result[0].is_eligible }}",
               "type": "boolean"
             },
             {
               "id": "d93ba4e2-c2d2-46b8-a02a-6e57b5de38e9",
               "name": "min_score",
-              "value": "10",
+              "value": "={{ $('Synthese').item.json.result[0].min_score }}",
               "type": "number"
             },
             {
               "id": "c27e377f-6b25-4e50-adb1-1be4b85c0a13",
               "name": "min_attendance_rate",
-              "value": 75,
+              "value": "={{ $('Synthese').item.json.result[0].min_attendance_rate }}",
               "type": "number"
             },
             {
               "id": "410b87a1-d20a-4578-a321-297044e87ab5",
               "name": "course_id",
-              "value": 1,
+              "value": "={{ $('Synthese').item.json.result[0].course_id[0] }}",
               "type": "number"
             }
           ]
@@ -85,7 +85,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        224,
+        448,
         0
       ],
       "id": "0fd25871-541c-4817-a5d8-ca79e67861fd",
@@ -105,7 +105,7 @@
       "type": "n8n-nodes-base.odoo",
       "typeVersion": 2,
       "position": [
-        448,
+        672,
         0
       ],
       "id": "71f5896b-4611-42da-95ba-6e05318130b5",
@@ -145,7 +145,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        672,
+        896,
         0
       ],
       "id": "73c79461-3442-41ed-8542-4db64d45becc",
@@ -332,7 +332,7 @@
       "type": "n8n-nodes-base.odoo",
       "typeVersion": 2,
       "position": [
-        896,
+        1120,
         -96
       ],
       "id": "a4362192-0c9a-4115-8446-70ed8b2070ea",
@@ -372,7 +372,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1120,
+        1344,
         0
       ],
       "id": "a84a2c92-a503-4022-82db-bbf8be8a2427",
@@ -387,7 +387,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        1344,
+        1568,
         -96
       ],
       "id": "944e0dbd-a48f-4610-af7f-70bdc9c2e189",
@@ -402,7 +402,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        1344,
+        1568,
         96
       ],
       "id": "9624b8be-214f-4d6c-a5e1-1c6660b157cc",
@@ -431,7 +431,7 @@
       "type": "n8n-nodes-base.odoo",
       "typeVersion": 2,
       "position": [
-        1536,
+        1760,
         -288
       ],
       "id": "a292cfcf-972e-444e-bc69-080835258e7f",
@@ -454,7 +454,7 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.2,
       "position": [
-        1776,
+        2000,
         -288
       ],
       "id": "d06a0769-1580-47d3-ab0b-16b0ec902673",
@@ -480,7 +480,7 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
       "position": [
-        1168,
+        1392,
         -288
       ],
       "id": "5db2e197-f876-48df-b07f-a9da8e1d8516",
@@ -507,7 +507,7 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        2064,
+        2288,
         -352
       ],
       "id": "8c0365b7-6045-4d5e-b17a-9a406c130d82",
@@ -533,7 +533,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        2368,
+        2592,
         -448
       ],
       "id": "52c88a6b-f99c-42ca-86ec-98f53c3a2aa2",
@@ -551,7 +551,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        2352,
+        2576,
         -176
       ],
       "id": "e69e4d64-a4cb-4e19-b05f-e99d8f33312a",
@@ -566,7 +566,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        2624,
+        2848,
         -144
       ],
       "id": "7eed5613-bb34-4637-8feb-142574274032",
@@ -583,7 +583,7 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        2592,
+        2816,
         -448
       ],
       "id": "d672545c-0121-4d08-97f3-0d7a6b59c53d",
@@ -606,7 +606,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1184,
+        1408,
         272
       ],
       "id": "6220f4c9-a78f-4f88-9fbb-147f90aa5770",
@@ -624,7 +624,7 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        1408,
+        1632,
         272
       ],
       "id": "89bc0a3a-54f7-4b72-9d3c-90e5f584f54e",
@@ -649,7 +649,7 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        1632,
+        1856,
         272
       ],
       "id": "89626010-2e3d-4b4e-b78c-ba43eb1dde59",
@@ -671,11 +671,29 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        1856,
+        2080,
         272
       ],
       "id": "fdcf74d0-3164-44ae-a09f-0efcf5a9b553",
       "name": "Respond to Webhook5"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo:8069/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: \"2.0\", method: \"call\", params: { service: \"object\", method: \"execute_kw\", args: [\"db_projet_erp\", 2, \"admin\", \"elearning.progress_summary\", \"read\", [[Number($json.body.summary_id)]], { fields: [\"student_id\",\"course_id\",\"average_score\",\"attendance_rate\",\"is_eligible\",\"min_score\",\"min_attendance_rate\",\"eligibility_message\"] }] }, id: 1 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c5a86f0e-7231-4dc2-b20e-a519243c2e4c",
+      "name": "Synthese"
     }
   ],
   "pinData": {},
@@ -684,7 +702,7 @@
       "main": [
         [
           {
-            "node": "Donnees",
+            "node": "Synthese",
             "type": "main",
             "index": 0
           }
@@ -872,6 +890,17 @@
           }
         ]
       ]
+    },
+    "Synthese": {
+      "main": [
+        [
+          {
+            "node": "Donnees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -879,7 +908,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "eba7348b-bb2a-44f7-9015-2614251ae4e8",
+  "versionId": "ba3014d2-d88f-4a26-a746-97099163d8d9",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "b865486f0ee3cde0b6a0f5428bb582fd1462d1e8091e947c6b3e05af32d04e40"
