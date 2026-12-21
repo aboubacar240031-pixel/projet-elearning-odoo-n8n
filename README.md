@@ -112,3 +112,20 @@ Les scénarios de test sont décrits dans `docs/wf2-tests.md`.
 - Une branche par tâche (`feature/prenom-sujet`), puis une Pull Request relue par le chef d'équipe.
 - Chacun modifie uniquement ses propres fichiers.
 - Aucun mot de passe ni clé d'API dans le dépôt.
+
+## Fonctionnalités du module `elearning_suivi`
+
+Menu **Suivi E-Learning** dans Odoo :
+
+| Menu | Contenu | Responsable |
+|---|---|---|
+| Questions du tuteur | Questions des étudiants au tuteur IA, liste « À traiter » pour l'enseignant | Oumar |
+| Projets & Rendus | Projets, grille de notation, rendus et notes | Moussa |
+| Assiduité et suivi | Seuils par cours, présences, synthèses étudiants (moyenne, assiduité, éligibilité) | Moctar |
+| Attestations | Attestations PDF numérotées `ATT-AAAA-NNNN` | Aboubacar |
+
+Sur le site, un **tuteur IA** s'affiche sur la page de chaque cours : il répond d'après le contenu du cours et transmet à l'enseignant les questions hors sujet. Le détail est dans `docs/tuteur-ia.md`.
+
+## Workflow 1 : tuteur IA
+
+Fichier : `workflows/wf1_tuteur_ia.json`. Il utilise les credentials `Odoo account` et `Gemini` (voir plus haut).
