@@ -1,6 +1,9 @@
 import base64
 
+import requests
+
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class ElearningCertificate(models.Model):
@@ -67,3 +70,33 @@ class ElearningCertificate(models.Model):
     def action_generate_pdf(self):
         self._generate_pdf()
         return True
+
+
+class ProgressSummaryCertificate(models.Model):
+    """Ajoute à la synthèse le bouton qui lance le workflow 2 (n8n)."""
+    _inherit = 'elearning.progress_summary'
+
+    def action_generate_certificate(self):
+        self.ensure_one()
+        base_url = self.env['ir.config_parameter'].sudo().get_param(
+            'elearning.n8n_base_url', 'http://n8n:5678')
+        try:
+            response = requests.post(
+                base_url.rstrip('/') + '/webhook/attestation',
+                json={'summary_id': self.id}, timeout=90)
+            data = response.json()
+        except Exception as exc:
+            raise UserError(
+                "Le workflow n8n est injoignable ou n'a pas répondu : %s" % exc)
+        kind = {'sent': 'success', 'not_eligible': 'warning'}.get(
+            data.get('status'), 'danger')
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'Attestation',
+                'message': data.get('message') or 'Réponse inattendue du workflow.',
+                'type': kind,
+                'sticky': False,
+            },
+        }
