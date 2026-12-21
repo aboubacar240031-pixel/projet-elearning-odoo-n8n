@@ -81,4 +81,16 @@
     <menuitem id="menu_certificates" name="Attestations"
               parent="menu_root" action="certificate_action" sequence="40"
               groups="elearning_suivi.group_teacher,elearning_suivi.group_admin"/>
+    <record id="progress_summary_certificate_button" model="ir.ui.view">
+        <field name="name">elearning.progress_summary.form.certificate</field>
+        <field name="model">elearning.progress_summary</field>
+        <field name="inherit_id" ref="elearning_suivi.view_progress_summary_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_generate_certificate" type="object"
+                        string="Générer l'attestation" class="btn-primary"
+                        groups="elearning_suivi.group_teacher,elearning_suivi.group_admin"/>
+            </xpath>
+        </field>
+    </record>
 </odoo>
