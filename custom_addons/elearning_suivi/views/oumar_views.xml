@@ -1,3 +1,87 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="view_tutor_question_list" model="ir.ui.view">
+        <field name="name">elearning.tutor_question.list</field>
+        <field name="model">elearning.tutor_question</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="course_id"/>
+                <field name="student_id"/>
+                <field name="question"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tutor_question_form" model="ir.ui.view">
+        <field name="name">elearning.tutor_question.form</field>
+        <field name="model">elearning.tutor_question</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_answer" type="object" string="Répondre"
+                            class="btn-primary" invisible="state != 'escalated'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="course_id"/>
+                        <field name="student_id"/>
+                        <field name="date"/>
+                        <field name="question"/>
+                        <field name="answer"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tutor_question_search" model="ir.ui.view">
+        <field name="name">elearning.tutor_question.search</field>
+        <field name="model">elearning.tutor_question</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="question"/>
+                <field name="course_id"/>
+                <field name="student_id"/>
+                <filter name="to_do" string="À traiter"
+                        domain="[('state', '=', 'escalated')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tutor_question" model="ir.actions.act_window">
+        <field name="name">Questions du tuteur</field>
+        <field name="res_model">elearning.tutor_question</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_do': 1}</field>
+    </record>
+
+    <menuitem id="menu_tutor_question" name="Questions du tuteur" parent="menu_root"
+              action="action_tutor_question" groups="group_teacher,group_admin"/>
+    <template id="course_tutor" inherit_id="website_slides.course_main">
+        <xpath expr="//div[hasclass('o_wslides_course_main')]" position="inside">
+            <div t-if="channel.is_member and not request.env.user._is_public()" class="container mb-5">
+                <div class="o_tutor card p-3" t-att-data-course-id="channel.id">
+                    <h4>Tuteur IA</h4>
+                    <p class="text-muted mb-2">Bonjour ! Pose une question sur ce cours : je réponds d'après son contenu. Si je ne sais pas, ton enseignant te répondra.</p>
+                    <div class="mb-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-1 mb-1 o_tutor_example">Peux-tu résumer ce cours ?</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-1 mb-1 o_tutor_example">Quelles sont les notions clés à retenir ?</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-1 mb-1 o_tutor_example">Peux-tu m'expliquer le premier chapitre ?</button>
+                    </div>
+                    <div class="o_tutor_log overflow-auto mb-2" style="max-height: 300px;"/>
+                    <textarea class="form-control mb-2" rows="2" maxlength="500" placeholder="Ta question…"/>
+                    <button type="button" class="btn btn-primary align-self-start o_tutor_send">Envoyer</button>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <record id="asset_tutor_widget" model="ir.asset">
+        <field name="name">Widget du tuteur IA</field>
+        <field name="bundle">web.assets_frontend</field>
+        <field name="path">elearning_suivi/static/src/tutor_widget.js</field>
+    </record>
 </odoo>

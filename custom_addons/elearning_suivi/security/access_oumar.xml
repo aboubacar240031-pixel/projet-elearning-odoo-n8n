@@ -1,3 +1,41 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="access_tutor_question_student" model="ir.model.access">
+        <field name="name">tutor_question étudiant</field>
+        <field name="model_id" ref="model_elearning_tutor_question"/>
+        <field name="group_id" ref="group_student"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="access_tutor_question_teacher" model="ir.model.access">
+        <field name="name">tutor_question enseignant</field>
+        <field name="model_id" ref="model_elearning_tutor_question"/>
+        <field name="group_id" ref="group_teacher"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_tutor_question_student" model="ir.rule">
+        <field name="name">Étudiant : ses questions seulement</field>
+        <field name="model_id" ref="model_elearning_tutor_question"/>
+        <field name="domain_force">[('student_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_student'))]"/>
+    </record>
+    <record id="rule_tutor_question_teacher" model="ir.rule">
+        <field name="name">Enseignant : toutes les questions</field>
+        <field name="model_id" ref="model_elearning_tutor_question"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_teacher')), (4, ref('group_admin'))]"/>
+    </record>
+    <record id="access_tutor_question_admin" model="ir.model.access">
+        <field name="name">tutor_question administrateur</field>
+        <field name="model_id" ref="model_elearning_tutor_question"/>
+        <field name="group_id" ref="group_admin"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
 </odoo>
