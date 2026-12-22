@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <!-- Cours de secours local pour démo Moussa (en attendant demo_course_1 de Moctar) -->
-    <record id="moussa_demo_course_1" model="slide.channel">
-        <field name="name">Cours Démo 1 (E-Learning)</field>
-        <field name="channel_type">training</field>
-        <field name="enroll">public</field>
-    </record>
 
     <!-- Projet 1 (créé en brouillon, publié après ajout des critères = 100%) -->
     <record id="demo_project_1" model="elearning.project">
         <field name="name">TP 1 - Modélisation &amp; Architecture</field>
-        <field name="course_id" ref="moussa_demo_course_1"/>
+        <field name="course_id" ref="demo_course_1"/>
         <field name="description">&lt;p&gt;Concevoir le modèle de données et les diagrammes.&lt;/p&gt;</field>
         <field name="deadline">2026-12-31 23:59:59</field>
         <field name="is_published">False</field>
@@ -42,7 +36,7 @@
     <!-- Projet 2 (créé en brouillon, publié après ajout des critères = 100%) -->
     <record id="demo_project_2" model="elearning.project">
         <field name="name">TP 2 - Intégration &amp; Tests</field>
-        <field name="course_id" ref="moussa_demo_course_1"/>
+        <field name="course_id" ref="demo_course_1"/>
         <field name="description">&lt;p&gt;Déployer, sécuriser et valider les cas de test.&lt;/p&gt;</field>
         <field name="deadline">2026-12-31 23:59:59</field>
         <field name="is_published">False</field>
