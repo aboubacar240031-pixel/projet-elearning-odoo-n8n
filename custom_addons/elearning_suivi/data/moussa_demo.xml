@@ -141,4 +141,65 @@
     </record>
 
     <!-- demo_student_4 : volontairement aucun rendu validé -->
+    <!-- Notes des criteres b et c : meme score que le critere a, pour que la note finale soit pleine -->
+    <record id="demo_grade_s1_p1_b" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s1_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_b"/>
+        <field name="score">14.0</field>
+    </record>
+    <record id="demo_grade_s1_p1_c" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s1_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_c"/>
+        <field name="score">14.0</field>
+    </record>
+    <record id="demo_grade_s1_p2_b" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s1_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_b"/>
+        <field name="score">16.0</field>
+    </record>
+    <record id="demo_grade_s1_p2_c" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s1_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_c"/>
+        <field name="score">16.0</field>
+    </record>
+    <record id="demo_grade_s2_p1_b" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s2_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_b"/>
+        <field name="score">12.0</field>
+    </record>
+    <record id="demo_grade_s2_p1_c" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s2_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_c"/>
+        <field name="score">12.0</field>
+    </record>
+    <record id="demo_grade_s2_p2_b" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s2_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_b"/>
+        <field name="score">14.0</field>
+    </record>
+    <record id="demo_grade_s2_p2_c" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s2_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_c"/>
+        <field name="score">14.0</field>
+    </record>
+    <record id="demo_grade_s3_p1_b" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s3_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_b"/>
+        <field name="score">8.0</field>
+    </record>
+    <record id="demo_grade_s3_p1_c" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s3_p1"/>
+        <field name="criterion_id" ref="demo_criterion_1_c"/>
+        <field name="score">8.0</field>
+    </record>
+    <record id="demo_grade_s3_p2_b" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s3_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_b"/>
+        <field name="score">8.0</field>
+    </record>
+    <record id="demo_grade_s3_p2_c" model="elearning.grade.line">
+        <field name="submission_id" ref="demo_sub_s3_p2"/>
+        <field name="criterion_id" ref="demo_criterion_2_c"/>
+        <field name="score">8.0</field>
+    </record>
 </odoo>
